@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Descarte Certo | Projeto de Extensão</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f4f7f2; color: #1f2a1f; line-height: 1.5; }
+  header { background: #2e7d32; color: #fff; padding: 32px 20px 28px; text-align: center; }
+  header h1 { font-size: 1.8rem; }
+  header p { opacity: .9; margin-top: 6px; }
+  .ods { display: inline-block; margin-top: 12px; background: #bf8b2e; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: .85rem; font-weight: 600; }
+  main { max-width: 720px; margin: 0 auto; padding: 20px; }
+  h2 { margin: 28px 0 12px; font-size: 1.3rem; }
+  .card { background: #fff; border-radius: 14px; padding: 18px; margin-bottom: 14px; border-left: 8px solid; box-shadow: 0 2px 6px rgba(0,0,0,.06); }
+  .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+  .card .sim, .card .nao { font-size: .95rem; margin-top: 6px; }
+  .sim b { color: #2e7d32; } .nao b { color: #c62828; }
+  .reciclavel { border-color: #1565c0; } .organico { border-color: #6d4c41; } .rejeito { border-color: #616161; }
+  .dicas li { background: #fff; list-style: none; padding: 12px 14px; border-radius: 10px; margin-bottom: 8px; box-shadow: 0 1px 4px rgba(0,0,0,.05); }
+  .info { background: #e8f5e9; padding: 16px; border-radius: 12px; }
+  .btn { display: block; text-align: center; background: #2e7d32; color: #fff; text-decoration: none; padding: 14px; border-radius: 12px; font-weight: 600; margin-top: 12px; }
+  footer { text-align: center; font-size: .85rem; color: #555; padding: 28px 20px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>♻️ Descarte Certo</h1>
+  <p>Saiba em qual lixeira colocar cada resíduo</p>
+  <span class="ods">ODS 12 · Consumo e Produção Responsáveis</span>
+</header>
+
+<main>
+  <h2>Onde jogar cada coisa?</h2>
+
+  <div class="card reciclavel">
+    <h3>🔵 Reciclável</h3>
+    <p class="sim"><b>Sim:</b> garrafas PET, copos plásticos, latinhas, papel, papelão, embalagens limpas, vidros.</p>
+    <p class="nao"><b>Não:</b> papel engordurado, guardanapo usado, embalagem com resto de comida.</p>
+  </div>
+
+  <div class="card organico">
+    <h3>🟤 Orgânico</h3>
+    <p class="sim"><b>Sim:</b> restos de comida, cascas de frutas, borra de café, folhas e flores.</p>
+    <p class="nao"><b>Não:</b> plásticos, guardanapos com plástico, bitucas de cigarro.</p>
+  </div>
+
+  <div class="card rejeito">
+    <h3>⚫ Rejeito (não reciclável)</h3>
+    <p class="sim"><b>Sim:</b> guardanapos e papel higiênico usados, bitucas, fraldas, embalagens metalizadas (salgadinho).</p>
+    <p class="nao"><b>Não:</b> pilhas e baterias, que devem ir para pontos de coleta específicos.</p>
+  </div>
+
+  <h2>Dicas rápidas</h2>
+  <ul class="dicas">
+    <li>🧼 Esvazie e, se possível, enxágue embalagens antes de descartar.</li>
+    <li>📦 Amasse latas e garrafas para ocupar menos espaço.</li>
+    <li>🛍️ Prefira produtos reutilizáveis e evite descartáveis.</li>
+    <li>🔋 Pilhas, baterias e eletrônicos têm pontos de coleta próprios.</li>
+  </ul>
+
+  <h2>Por que separar?</h2>
+  <div class="info">
+    <p>Separar o lixo facilita a reciclagem, reduz o volume enviado aos aterros e gera renda para catadores e cooperativas. Esse é um dos objetivos da <b>ODS 12</b> da ONU: reduzir a geração de resíduos por meio da prevenção, redução, reciclagem e reuso.</p>
+  </div>
+
+  <h2>Sua opinião</h2>
+  <p>Essas informações ajudaram? Responda em menos de 1 minuto:</p>
+  <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScmp6ewBL0UoTdMZdEhMXE6pHCCBAyPFlsht3Sm2p3pxU4Xtg/viewform" target="_blank" rel="noopener">Responder pesquisa</a>
+</main>
+
+<footer>
+  Projeto de Extensão · Análise e Desenvolvimento de Sistemas · Unisul
+</footer>
+
+</body>
+</html>
