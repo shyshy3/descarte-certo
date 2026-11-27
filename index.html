@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descarte Certo · Projeto de Extensão</title>
+<meta name="description" content="Saiba onde jogar cada resíduo e por que separar o lixo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --verde:#1E6B45; --verde-escuro:#14492F; --verde-claro:#E8F3EC; --folha:#8CC63F;
+    --azul:#1D5FB4; --marrom:#6B4226; --grafite:#3D4A52; --tinta:#1C2024;
+    --display:"Bricolage Grotesque",system-ui,sans-serif; --texto:"Atkinson Hyperlegible",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{font-family:var(--texto);font-size:1.125rem;line-height:1.55;color:var(--tinta);background:#fff}
+  :focus-visible{outline:3px solid var(--folha);outline-offset:3px}
+  .wrap{max-width:68rem;margin-inline:auto;padding-inline:1.25rem}
+  h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,6vw,2.9rem);line-height:1.05;letter-spacing:-.01em}
+  .sub{color:#3a4248;max-width:36rem;margin-top:.75rem}
+  section{padding-block:4.5rem}
+
+  /* Navegação */
+  .barra{position:sticky;top:0;z-index:10;background:var(--verde);color:#fff}
+  .barra .wrap{display:flex;align-items:center;gap:1.5rem;min-height:4rem}
+  .marca{font-family:var(--display);font-weight:800;font-size:1.2rem;display:flex;align-items:center;gap:.5rem;white-space:nowrap;text-decoration:none;color:#fff}
+  .barra nav{overflow-x:auto;scrollbar-width:none;margin-left:auto}
+  .barra nav::-webkit-scrollbar{display:none}
+  .barra ul{list-style:none;display:flex;gap:.25rem}
+  .barra a.link{display:inline-flex;align-items:center;min-height:44px;padding:0 .9rem;border-radius:999px;color:#fff;text-decoration:none;font-weight:700;font-size:1rem;white-space:nowrap}
+  .barra a.link:hover{background:rgba(255,255,255,.14)}
+
+  /* Abertura */
+  .abertura{background:var(--verde-claro);padding-block:4rem 4.5rem}
+  .abertura h1{font-family:var(--display);font-weight:800;font-size:clamp(2.7rem,9vw,5rem);line-height:.95;letter-spacing:-.02em;color:var(--verde-escuro);max-width:14ch}
+  .abertura p{font-size:1.3rem;max-width:32rem;margin-top:1.25rem;color:#2c3a33}
+  .botoes{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:52px;padding:0 1.5rem;border-radius:14px;font-weight:700;font-size:1.1rem;text-decoration:none}
+  .btn-cheio{background:var(--verde);color:#fff} .btn-cheio:hover{background:var(--verde-escuro)}
+  .btn-linha{border:2px solid var(--verde);color:var(--verde-escuro)} .btn-linha:hover{background:#fff}
+
+  /* Onde jogar */
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin-top:2.5rem}
+  .card{border:3px solid var(--cor);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:5rem}
+  .card:target{box-shadow:0 0 0 6px var(--folha)}
+  .card-topo{background:var(--cor);color:#fff;padding:1.5rem;display:flex;align-items:center;gap:.9rem}
+  .card-topo h3{font-family:var(--display);font-weight:800;font-size:1.8rem;line-height:1}
+  .exemplos{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem .75rem;padding:1.5rem 1.25rem}
+  .exemplos li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.5rem;font-weight:700;font-size:1rem;line-height:1.25}
+  .circ{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+  .dica{margin:auto 1.25rem 1.25rem;padding:1rem 1.1rem;border-radius:14px;background:#F4F6F7;font-size:1rem}
+
+  /* Dicas */
+  .dicas{background:var(--verde-claro)}
+  .lista-dicas{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1rem;margin-top:2.25rem}
+  .lista-dicas li{background:#fff;border-radius:18px;padding:1.25rem;display:flex;flex-direction:column;gap:.9rem;font-weight:700;line-height:1.35}
+  .ico{flex:none;width:48px;height:48px;border-radius:14px;background:var(--verde-claro);display:flex;align-items:center;justify-content:center}
+
+  /* Por que */
+  .porque{background:var(--verde-escuro);color:#fff}
+  .porque .sub{color:#d6e6dc}
+  .beneficios{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.75rem 2rem;margin-top:2.5rem}
+  .beneficios li{display:flex;gap:1rem;align-items:flex-start}
+  .ico.claro{background:rgba(255,255,255,.12)}
+  .beneficios h3{font-family:var(--display);font-weight:700;font-size:1.3rem;line-height:1.2;margin-bottom:.25rem}
+  .beneficios p{color:#d6e6dc}
+  blockquote{margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid rgba(255,255,255,.25);font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,5.5vw,3rem);line-height:1.1;color:var(--folha);max-width:22ch}
+
+  /* Opinião */
+  .opiniao .caixa{background:var(--verde-claro);border-radius:28px;padding:clamp(1.5rem,5vw,3rem);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2rem;align-items:start}
+  .perguntas{list-style:none;display:grid;gap:.6rem;margin-top:1.25rem}
+  .perguntas li{display:flex;gap:.6rem;align-items:flex-start}
+  .perguntas li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--verde);margin-top:.55rem}
+  .convite{background:#fff;border-radius:20px;padding:1.5rem}
+  .convite p{font-size:1.15rem}
+  .convite .btn{width:100%;margin-top:1.25rem;min-height:56px;font-size:1.2rem}
+  .formulario{margin-top:1rem}
+  .formulario iframe{width:100%;height:720px;border:0;border-radius:16px;background:#fff}
+
+  /* Rodapé */
+  footer{background:var(--tinta);color:#dfe5e1;padding-block:3rem}
+  footer .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.5rem 2rem;align-items:start}
+  .logo{width:96px;height:96px;border:2px dashed #7d8a83;border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.85rem;color:#b9c4be;padding:.5rem}
+  footer p + p{margin-top:.75rem}
+  .vazio{color:#b9c4be}
+
+  @media (max-width:860px){
+    .cards{grid-template-columns:1fr}
+    .beneficios,.opiniao .caixa{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){
+    .marca span{display:none}
+    .barra .wrap{gap:.5rem}
+    footer .wrap{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<header class="barra">
+  <div class="wrap">
+    <a class="marca" href="#inicio"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19H4.8a1.8 1.8 0 0 1-1.6-2.7l1.2-2"/><path d="M11 19h8.2a1.8 1.8 0 0 0 1.6-2.7l-1.2-2"/><path d="m14 16-3 3 3 3"/><path d="M8.3 13.6 7 8.7l-4.9 1.3"/><path d="m7 8.7 2.6-4.5a1.8 1.8 0 0 1 3.1 0l1.2 2"/><path d="m13.4 9.6 4.9 1.3 1.3-4.9"/><path d="m18.3 10.9-1.6-2.8"/></svg><span>Descarte Certo</span></a>
+    <nav aria-label="Seções">
+      <ul>
+        <li><a class="link" href="#onde">Onde jogar</a></li>
+        <li><a class="link" href="#dicas">Dicas</a></li>
+        <li><a class="link" href="#porque">Por que separar</a></li>
+        <li><a class="link" href="#opiniao">Sua opinião</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="abertura">
+    <div class="wrap">
+      <h1>Cada resíduo no lugar certo.</h1>
+      <p>Você escaneou o QR Code da lixeira. Aqui você descobre onde jogar cada coisa e como um gesto simples ajuda o lugar onde vivemos.</p>
+      <div class="botoes">
+        <a class="btn btn-cheio" href="#onde">Ver onde jogar cada coisa</a>
+        <a class="btn btn-linha" href="#opiniao">Compartilhe sua opinião</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="onde" aria-labelledby="t-onde">
+    <div class="wrap">
+      <h2 id="t-onde">Onde jogar cada coisa?</h2>
+      <p class="sub">Confira os exemplos antes de descartar. Cada cor corresponde a uma lixeira.</p>
+      <div class="cards">
+      <article class="card" id="reciclavel" style="--cor:var(--azul)">
+        <div class="card-topo"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 19H4.8a1.8 1.8 0 0 1-1.6-2.7l1.2-2"/><path d="M11 19h8.2a1.8 1.8 0 0 0 1.6-2.7l-1.2-2"/><path d="m14 16-3 3 3 3"/><path d="M8.3 13.6 7 8.7l-4.9 1.3"/><path d="m7 8.7 2.6-4.5a1.8 1.8 0 0 1 3.1 0l1.2 2"/><path d="m13.4 9.6 4.9 1.3 1.3-4.9"/><path d="m18.3 10.9-1.6-2.8"/></svg><h3>Reciclável</h3></div>
+        <ul class="exemplos"><li><span class="circ" style="background:#E4ECF7"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--azul)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg></span>Papel e papelão</li><li><span class="circ" style="background:#E4ECF7"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--azul)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4v3l1.5 2.5V20a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2V7.5L10 5z"/><path d="M8.5 11h7"/><path d="M8.5 16h7"/></svg></span>Plástico</li><li><span class="circ" style="background:#E4ECF7"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--azul)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2h8l-1 7a3 3 0 0 1-6 0z"/><path d="M12 12v8"/><path d="M8 22h8"/></svg></span>Vidro</li><li><span class="circ" style="background:#E4ECF7"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--azul)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M6 7h12"/><path d="M6 17h12"/></svg></span>Metal</li></ul>
+        <p class="dica">Deixe as embalagens vazias e sem resto de comida. Papel molhado ou engordurado não recicla.</p>
+      </article>
+      <article class="card" id="organico" style="--cor:var(--marrom)">
+        <div class="card-topo"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.2-6.1 2.4-.5 4.8-1.9 5.8-3.9"/></svg><h3>Orgânico</h3></div>
+        <ul class="exemplos"><li><span class="circ" style="background:#F2EAE4"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--marrom)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7c-2-2-7-1.5-7 4 0 4 3 9 5 9 1 0 1.5-.5 2-.5s1 .5 2 .5c2 0 5-5 5-9 0-5.5-5-6-7-4z"/><path d="M12 7c0-2 1-4 3-4"/></svg></span>Restos de alimentos</li><li><span class="circ" style="background:#F2EAE4"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--marrom)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.2-6.1 2.4-.5 4.8-1.9 5.8-3.9"/></svg></span>Cascas de frutas</li><li><span class="circ" style="background:#F2EAE4"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--marrom)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.3 21.7s9.9-3.5 12.9-6.5a4.5 4.5 0 0 0-6.4-6.4c-3 3-6.5 12.9-6.5 12.9z"/><path d="M8.6 14 6.9 12.3"/><path d="M14.6 6.3c-.8-1-1.3-2.5-.6-4.3 2 .7 3 2 3.2 3.4"/><path d="M17.7 9.4c1 .8 2.5 1.3 4.3.6-.7-2-2-3-3.4-3.2"/></svg></span>Verduras</li><li><span class="circ" style="background:#F2EAE4"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--marrom)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 9h1a3 3 0 0 1 0 6h-1"/><path d="M3 9h14v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M7 2.5v3"/><path d="M11 2.5v3"/></svg></span>Borra de café</li></ul>
+        <p class="dica">Tudo o que um dia foi alimento ou planta. Não coloque plásticos nem guardanapos junto.</p>
+      </article>
+      <article class="card" id="rejeito" style="--cor:var(--grafite)">
+        <div class="card-topo"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg><h3>Não reciclável</h3></div>
+        <ul class="exemplos"><li><span class="circ" style="background:#E8EBED"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--grafite)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16v11H4z"/><path d="M8 9c0-3 1.5-5 4-5s4 2 4 5"/><path d="M4 13h16"/></svg></span>Papel higiênico usado</li><li><span class="circ" style="background:#E8EBED"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--grafite)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v3a9 9 0 0 1-18 0z"/><path d="M8 7v3"/><path d="M16 7v3"/></svg></span>Fraldas descartáveis</li><li><span class="circ" style="background:#E8EBED"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--grafite)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l-1 3.5 1 14.5H6l1-14.5z"/><path d="M7 6.5h10"/><path d="M9.5 12.5c1.5 1.5 3.5 1.5 5 0"/></svg></span>Embalagens metalizadas</li><li><span class="circ" style="background:#E8EBED"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--grafite)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/></svg></span>Materiais contaminados</li></ul>
+        <p class="dica">O que não pode ser reciclado de forma convencional. Na dúvida, prefira esta lixeira à de recicláveis.</p>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="dicas" id="dicas" aria-labelledby="t-dicas">
+    <div class="wrap">
+      <h2 id="t-dicas">Dicas rápidas</h2>
+      <p class="sub">Atitudes simples que fazem a separação funcionar de verdade.</p>
+      <ul class="lista-dicas"><li><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--verde)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5S12.5 5 12 2.5C11.5 5 10 7.4 8 9.5S5 13 5 15a7 7 0 0 0 7 7z"/></svg></span><span>Esvazie as embalagens antes de descartá-las.</span></li><li><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--verde)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3c2.5 0 4 2.5 4 5s-1.5 4-4 4-4-1.5-4-4 1.5-5 4-5z"/><path d="m10 11 10 10"/></svg></span><span>Retire o excesso de resíduos dos recicláveis.</span></li><li><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--verde)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/></svg></span><span>Não misture restos de comida com recicláveis.</span></li><li><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--verde)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg></span><span>Evite desperdício e reutilize sempre que puder.</span></li><li><span class="ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--verde)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span><span>Confira as regras de coleta seletiva da sua região.</span></li></ul>
+    </div>
+  </section>
+
+  <section class="porque" id="porque" aria-labelledby="t-porque">
+    <div class="wrap">
+      <h2 id="t-porque">Por que separar?</h2>
+      <p class="sub">O lixo não some quando sai da nossa mão. Separar muda o caminho que ele faz depois.</p>
+      <ul class="beneficios"><li><span class="ico claro"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg></span><div><h3>Menos lixo nos aterros</h3><p>O que é separado ganha outro destino em vez de ser enterrado.</p></div></li><li><span class="ico claro"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg></span><div><h3>Mais fácil para quem recicla</h3><p>Catadores e cooperativas trabalham com mais segurança e aproveitam mais material.</p></div></li><li><span class="ico claro"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-6"/><path d="M12 16a5 5 0 0 0 5-5 5 5 0 0 0-2-4 4 4 0 0 0-6 0 5 5 0 0 0-2 4 5 5 0 0 0 5 5z"/></svg></span><div><h3>Recursos naturais preservados</h3><p>Reciclar economiza água, energia e matéria-prima.</p></div></li><li><span class="ico claro"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></span><div><h3>Uma comunidade mais consciente</h3><p>Quando um começa, os outros seguem o exemplo.</p></div></li></ul>
+      <blockquote>“Separar o lixo é uma pequena atitude que gera grandes mudanças.”</blockquote>
+    </div>
+  </section>
+
+  <section class="opiniao" id="opiniao" aria-labelledby="t-opiniao">
+    <div class="wrap">
+      <div class="caixa">
+        <div>
+          <h2 id="t-opiniao">Sua opinião</h2>
+          <p class="sub">O formulário leva poucos minutos e tem perguntas como:</p>
+          <ul class="perguntas">
+            <li>Você costuma separar o lixo em casa?</li>
+            <li>Você sabe diferenciar resíduos recicláveis, orgânicos e não recicláveis?</li>
+            <li>Qual é sua maior dificuldade na hora de separar o lixo?</li>
+            <li>O que poderia melhorar a coleta seletiva na sua comunidade?</li>
+            <li>Você tem alguma sugestão para o nosso projeto?</li>
+          </ul>
+        </div>
+        <div class="convite">
+          <p><strong>Sua opinião é importante!</strong> Ajude nosso projeto a entender as necessidades da comunidade e a construir soluções para um descarte mais consciente.</p>
+          <!-- Troque o href abaixo pelo link do seu Google Forms -->
+          <a class="btn btn-cheio" href="https://docs.google.com/forms/d/e/1FAIpQLScmp6ewBL0UoTdMZdEhMXE6pHCCBAyPFlsht3Sm2p3pxU4Xtg/viewform" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-6.2A8 8 0 1 1 21 12z"/></svg>Compartilhe sua opinião</a>
+        </div>
+      </div>
+      <!--
+        Para mostrar o formulário dentro da página, no Google Forms clique em
+        Enviar > aba "< >" e cole o código aqui, no lugar do iframe de exemplo:
+      <div class="formulario">
+        <iframe src="https://docs.google.com/forms/d/e/SEU_ID/viewform?embedded=true" title="Formulário de opinião" loading="lazy"></iframe>
+      </div>
+      -->
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">[Logo da instituição]</div>
+    <div>
+      <p>Este site faz parte de um projeto de extensão universitária que busca promover a conscientização ambiental e incentivar o descarte correto de resíduos por meio da educação e da participação comunitária.</p>
+      <p class="vazio">[Nome da universidade] · [Curso] · [Nome do projeto] · [Ano]</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
