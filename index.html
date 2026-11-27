@@ -83,7 +83,7 @@
 
   /* Rodapé */
   footer{background:var(--tinta);color:#dfe5e1;padding-block:3rem}
-  footer .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.5rem 2rem;align-items:start}
+  footer p{max-width:46rem}
   .logo{width:96px;height:96px;border:2px dashed #7d8a83;border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.85rem;color:#b9c4be;padding:.5rem}
   footer p + p{margin-top:.75rem}
   .vazio{color:#b9c4be}
@@ -95,7 +95,6 @@
   @media (max-width:560px){
     .marca span{display:none}
     .barra .wrap{gap:.5rem}
-    footer .wrap{grid-template-columns:1fr}
   }
 </style>
 </head>
@@ -200,11 +199,7 @@
 
 <footer>
   <div class="wrap">
-    <div class="logo">[Logo da instituição]</div>
-    <div>
-      <p>Este site faz parte de um projeto de extensão universitária que busca promover a conscientização ambiental e incentivar o descarte correto de resíduos por meio da educação e da participação comunitária.</p>
-      <p class="vazio">[Nome da universidade] · [Curso] · [Nome do projeto] · [Ano]</p>
-    </div>
+    <p>Este site faz parte de um projeto de extensão universitária que busca promover a conscientização ambiental e incentivar o descarte correto de resíduos por meio da educação e da participação comunitária.</p>
   </div>
 </footer>
 </body>
